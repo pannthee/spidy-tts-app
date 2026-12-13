@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -54,8 +56,9 @@ jobs:
           cd android
           gradle assembleDebug --no-daemon
 
-      - name: Upload APK as workflow artifact
-        uses: actions/upload-artifact@v4
+      - name: Publish APK as GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: spidy-tts-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          tag_name: apk-${{ github.run_number }}
+          name: Spidy TTS APK (build ${{ github.run_number }})
+          files: android/app/build/outputs/apk/debug/*.apk
